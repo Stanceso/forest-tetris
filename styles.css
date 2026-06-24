@@ -1,0 +1,318 @@
+:root {
+  --leaf: #8fc84b;
+  --moss: #4f7d2d;
+  --deep: #07170f;
+  --bark: #6f4726;
+  --gold: #d7b568;
+  --cream: #f4e4b4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  padding: 22px;
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(143, 200, 75, 0.18), transparent 24rem),
+    radial-gradient(circle at 88% 10%, rgba(212, 181, 104, 0.14), transparent 18rem),
+    linear-gradient(135deg, #06110c 0%, #102719 44%, #07140d 100%);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background-image:
+    linear-gradient(100deg, transparent 0 48%, rgba(255, 255, 255, 0.04) 49% 51%, transparent 52%),
+    radial-gradient(ellipse at 50% 100%, rgba(81, 125, 45, 0.3), transparent 58%);
+  background-size: 90px 100%, 100% 100%;
+  opacity: 0.65;
+}
+
+.game-shell {
+  width: min(100%, 720px);
+}
+
+.game-card {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  border: 3px solid #3c2515;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(13, 38, 22, 0.92), rgba(7, 21, 13, 0.95)),
+    repeating-linear-gradient(90deg, transparent 0 20px, rgba(255, 255, 255, 0.03) 21px 22px);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.55), inset 0 0 0 5px rgba(123, 82, 42, 0.28);
+}
+
+.game-card::before,
+.game-card::after {
+  position: absolute;
+  right: 16px;
+  left: 16px;
+  height: 16px;
+  content: "";
+  border-radius: 999px;
+  background: linear-gradient(90deg, #422717, #8a5a2d, #3f2616);
+  box-shadow: 0 2px 0 #21130b, inset 0 3px 0 rgba(255, 255, 255, 0.12);
+}
+
+.game-card::before {
+  top: 8px;
+}
+
+.game-card::after {
+  bottom: 8px;
+}
+
+.title-plaque {
+  position: relative;
+  z-index: 1;
+  width: min(82%, 390px);
+  margin: 6px auto 18px;
+  padding: 13px 20px 10px;
+  border: 2px solid #2d1c10;
+  border-radius: 8px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: #f6d17b;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13), transparent 42%),
+    linear-gradient(90deg, #5e371e, #9b672f, #5c361d);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 -5px 0 rgba(51, 27, 12, 0.45);
+  text-shadow: 0 3px 0 #2c1a0f, 0 0 14px rgba(232, 204, 118, 0.35);
+}
+
+.title-plaque span {
+  display: block;
+  font-size: clamp(2.2rem, 9vw, 4.9rem);
+  font-weight: 900;
+  line-height: 0.92;
+}
+
+.play-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 150px;
+  justify-content: center;
+  gap: 16px;
+}
+
+.board-wrap {
+  position: relative;
+  border: 8px solid #503018;
+  border-radius: 8px;
+  background: #07180e;
+  box-shadow: inset 0 0 0 2px #a17033, 0 18px 28px rgba(0, 0, 0, 0.42);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+#board {
+  aspect-ratio: 1 / 2;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 28px;
+  text-align: center;
+  background: rgba(4, 15, 9, 0.75);
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.overlay.hidden {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.overlay h1 {
+  margin: 0;
+  color: #f3ce72;
+  font-size: 2rem;
+  text-transform: uppercase;
+  text-shadow: 0 3px 0 #2a180d;
+}
+
+.overlay p {
+  margin: 0;
+  color: #d8efb0;
+  font-size: 1rem;
+}
+
+.side-panel {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.panel-block {
+  min-height: 88px;
+  padding: 12px 10px;
+  border: 3px solid #3d2515;
+  border-radius: 8px;
+  text-align: center;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 40%),
+    linear-gradient(135deg, #5b3a20, #2c1b10);
+  box-shadow: inset 0 0 0 2px rgba(218, 185, 104, 0.18), 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+
+.panel-block h2 {
+  margin: 0 0 9px;
+  color: #e7c978;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.panel-block strong {
+  display: block;
+  color: #fff4c7;
+  font-size: 1.8rem;
+  line-height: 1;
+  text-shadow: 0 2px 0 #1b1009;
+}
+
+#next {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+  border-radius: 6px;
+  background: rgba(8, 25, 13, 0.82);
+}
+
+.controls {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 56px);
+  justify-content: center;
+  gap: 12px;
+  margin: 18px auto 4px;
+}
+
+button {
+  width: 56px;
+  height: 56px;
+  border: 3px solid #3b2514;
+  border-radius: 50%;
+  color: #f4e4b4;
+  cursor: pointer;
+  font: 900 1.85rem/1 Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.22), transparent 30%),
+    linear-gradient(145deg, #9d6a33, #4d2c17);
+  box-shadow: inset 0 -5px 0 rgba(39, 21, 10, 0.55), 0 7px 12px rgba(0, 0, 0, 0.38);
+  text-shadow: 0 2px 0 #29170c;
+}
+
+button:hover {
+  filter: brightness(1.12);
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 -3px 0 rgba(39, 21, 10, 0.55), 0 3px 7px rgba(0, 0, 0, 0.38);
+}
+
+button.start {
+  color: #def8a5;
+}
+
+@media (max-width: 640px) {
+  body {
+    align-items: start;
+    padding: 10px;
+  }
+
+  .game-card {
+    padding: 14px 10px 16px;
+  }
+
+  .title-plaque {
+    margin-bottom: 12px;
+  }
+
+  .play-layout {
+    grid-template-columns: minmax(190px, 1fr) 104px;
+    gap: 8px;
+  }
+
+  .board-wrap {
+    border-width: 5px;
+  }
+
+  .side-panel {
+    gap: 8px;
+  }
+
+  .panel-block {
+    min-height: 72px;
+    padding: 9px 6px;
+  }
+
+  .panel-block h2 {
+    font-size: 0.68rem;
+  }
+
+  .panel-block strong {
+    font-size: 1.35rem;
+  }
+
+  #next {
+    width: 72px;
+    height: 72px;
+  }
+
+  .controls {
+    grid-template-columns: repeat(6, minmax(42px, 1fr));
+    gap: 7px;
+  }
+
+  button {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .play-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .panel-block {
+    min-height: 68px;
+  }
+
+  #next {
+    width: 58px;
+    height: 58px;
+  }
+}

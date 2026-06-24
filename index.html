@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лесной Тетрис</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="game-card" aria-label="Лесной Тетрис">
+      <div class="title-plaque">
+        <span>Тетрис</span>
+      </div>
+
+      <div class="play-layout">
+        <div class="board-wrap">
+          <canvas id="board" width="300" height="600" aria-label="Игровое поле"></canvas>
+          <div id="overlay" class="overlay">
+            <h1>Лесной Тетрис</h1>
+            <p>Нажмите старт или пробел</p>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="panel-block">
+            <h2>Следующая</h2>
+            <canvas id="next" width="96" height="96" aria-label="Следующая фигура"></canvas>
+          </div>
+
+          <div class="panel-block stat">
+            <h2>Счёт</h2>
+            <strong id="score">0</strong>
+          </div>
+
+          <div class="panel-block stat">
+            <h2>Уровень</h2>
+            <strong id="level">1</strong>
+          </div>
+
+          <div class="panel-block stat">
+            <h2>Линии</h2>
+            <strong id="lines">0</strong>
+          </div>
+        </aside>
+      </div>
+
+      <div class="controls" aria-label="Управление">
+        <button id="left" title="Влево" type="button">←</button>
+        <button id="right" title="Вправо" type="button">→</button>
+        <button id="down" title="Вниз" type="button">↓</button>
+        <button id="rotate" title="Повернуть" type="button">↻</button>
+        <button id="pause" title="Пауза" type="button">Ⅱ</button>
+        <button id="start" class="start" title="Старт" type="button">▶</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
